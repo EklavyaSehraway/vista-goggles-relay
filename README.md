@@ -6,6 +6,12 @@ The Vista stays paired to the V1 goggles over its own radio. Both goggles plug i
 
 This is the path that was run live: 1280×720 H.264, about 60 frames per second, displayed on the Goggles 3 panels.
 
+## Next: direct USB-C between the goggles
+
+A later version is meant to drop the Mac from the picture path: one USB-C cable from the V1 goggles into the Goggles 3, with the Vista still paired to the V1 over radio. That is not implemented here, and it is not working yet.
+
+The current receiver listens only on localhost inside the Goggles 3, which the Mac reaches with an adb forward. A cable from the V1 cannot use that forward. The V1 USB port also stayed in device role in the captured boot log, so it has not been shown to power or enumerate the Goggles 3. The next test is to arm the Goggles 3 receiver on its RNDIS address, switch the V1 port to host, and only then move the cable. Until that test passes, keep using the two-cable Mac setup below.
+
 ## What you need
 
 - A Mac
@@ -30,7 +36,7 @@ Press Stop, or Ctrl+C, before unplugging. Unplugging is safe either way: the Gog
 ## What it will not do
 
 - It will not make the Goggles 3 demodulate the Vista radio.
-- It will not work with one USB-C cable from the V1 into the Goggles 3. That port on the V1 stays in device role in the captured boot log, and the receiver that displays the picture listens only on localhost inside the Goggles 3.
+- It does not yet work with one USB-C cable from the V1 into the Goggles 3. That is the direct-link work described above. Use two cables into the Mac for now.
 - If the Goggles 3 was left in Tinkerglass USB mode, power it off and on before starting. This program will say so instead of fighting that mode.
 
 ## What gets installed on the goggles
