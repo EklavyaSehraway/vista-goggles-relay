@@ -6,6 +6,7 @@ The V1 already decodes the Vista picture. This program taps that clear
 H.264 and hands it to the Shramko Eyepiece receiver on the Goggles 3.
 
 This is a USB relay. It does not receive Vista radio on the Goggles 3.
+DJI Goggles 2 and Integra are recognized and then left alone.
 """
 from __future__ import annotations
 
@@ -107,10 +108,29 @@ def bridge_listening(transport: str) -> bool:
     return False
 
 
+def refuse_other_goggles() -> None:
+    """Stop before service mode when Goggles 2 or Integra is what is plugged in.
+
+    Those models use the same USB product id as Goggles 3. Rooted or not, they
+    are not given the receiver, the V1 tap, or the adb command.
+    """
+    from goggles2 import GOGGLES2, INTEGRA, adb_block, describe_usb, refusal
+
+    adb_hit = adb_block([row.get("product") for row in devices()])
+    if adb_hit:
+        raise SystemExit(refusal(adb_hit))
+    rows = [row for row in describe_usb() if row["product_id"] == 0x0020]
+    blocked = [row for row in rows if row["kind"] in (GOGGLES2, INTEGRA)]
+    usable = [row for row in rows if row["kind"] not in (GOGGLES2, INTEGRA)]
+    if blocked and not usable:
+        raise SystemExit(refusal(blocked[0]["kind"]))
+
+
 def ensure_g3_adb() -> dict:
     found = find_product("e3t_zv902")
     if found:
         return found
+    refuse_other_goggles()
     log("Goggles 3 is not in adb yet. Sending the one-time service-mode command.")
     from duml_adb import enable
     enable(0x0020)
@@ -330,19 +350,41 @@ def running_pid() -> int | None:
     return pid
 
 
+def report_other_usb() -> None:
+    from goggles2 import GOGGLES2, INTEGRA, describe_usb
+
+    try:
+        rows = describe_usb()
+    except Exception as exc:
+        log(f"Could not read USB names: {exc}")
+        return
+    for row in rows:
+        if row["kind"] not in (GOGGLES2, INTEGRA):
+            continue
+        label = row["labels"][0] if row["labels"] else row["kind"]
+        name = "Goggles 2" if row["kind"] == GOGGLES2 else "Goggles Integra"
+        log(f"{name} on USB ({label}). Nothing is installed on it and no video is sent to it.")
+
+
 def cmd_status() -> int:
     pid = running_pid()
     log("Relay process: " + (f"running ({pid})" if pid else "stopped"))
+    report_other_usb()
     try:
         rows = devices()
     except SystemExit as exc:
         log(str(exc))
         return 1
     if not rows:
-        log("No adb devices. Plug both goggles into this Mac.")
+        log("No adb devices. Plug the V1 goggles and the Goggles 3 into this Mac.")
         return 0
+    from goggles2 import GOGGLES2, INTEGRA, kind_of
     for row in rows:
         log(f"  {row['product'] or row['serial']}  transport {row['transport']}  {row['state']}")
+        kind = kind_of(row.get("product"))
+        if kind in (GOGGLES2, INTEGRA):
+            name = "Goggles 2" if kind == GOGGLES2 else "Goggles Integra"
+            log(f"  {name} is in adb. It is not used as a video source or a display.")
     g3 = find_product("e3t_zv902")
     if g3:
         mode = usb_mode(g3["transport"]) or "unknown"

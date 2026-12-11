@@ -90,18 +90,41 @@ def _endpoints(dev):
     return fallback
 
 
+def _node_labels(dev) -> list[str]:
+    """USB string descriptors only. Used to avoid sending service mode to Goggles 2."""
+    from goggles2 import _usb_labels
+    try:
+        return _usb_labels(dev)
+    except Exception:
+        return []
+
+
 def enable(product_id: int) -> None:
     import usb.core
     import usb.util
+    from goggles2 import GOGGLES2, INTEGRA, kind_of
+
     devs = list(usb.core.find(find_all=True, idVendor=VENDOR_ID, idProduct=product_id) or [])
     if not devs:
         raise SystemExit(f"no DJI device {VENDOR_ID:04x}:{product_id:04x} on USB")
     chosen = None
+    skipped = []
     for dev in devs:
+        labels = _node_labels(dev)
+        kinds = {kind_of(label) for label in labels}
+        if GOGGLES2 in kinds or INTEGRA in kinds:
+            skipped.append(labels[0] if labels else f"pid {product_id:#06x}")
+            continue
         found = _endpoints(dev)
         if found:
             chosen = (dev, found)
             break
+    if skipped and chosen is None:
+        shown = ", ".join(skipped)
+        raise SystemExit(
+            f"Refusing service mode on {shown}. "
+            "Goggles 2 and Integra are not sent the adb command."
+        )
     if chosen is None:
         raise SystemExit(f"{VENDOR_ID:04x}:{product_id:04x} has no DUML bulk interface")
     dev, (itf, ep_out, ep_in) = chosen

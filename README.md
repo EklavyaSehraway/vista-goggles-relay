@@ -37,7 +37,18 @@ Press Stop, or Ctrl+C, before unplugging. Unplugging is safe either way: the Gog
 
 - It will not make the Goggles 3 demodulate the Vista radio.
 - It does not yet work with one USB-C cable from the V1 into the Goggles 3. That is the direct-link work described above. Use two cables into the Mac for now.
+- It does not show the picture on DJI Goggles 2 or Goggles Integra, rooted or not. See below.
 - If the Goggles 3 was left in Tinkerglass USB mode, power it off and on before starting. This program will say so instead of fighting that mode.
+
+## Goggles 2
+
+DJI Goggles 2 (ZV900) is a different goggle from the V1 and from Goggles 3. Plugging it in, including when it is rooted and shows up in adb, does not make this relay send or receive video on it.
+
+`start` will not copy the V1 tap to it, will not install the Goggles 3 receiver on it, and will not send it the service-mode command that turns on adb. Goggles Integra (ZV901) is treated the same way. The two models share USB id `2ca3:0020` with Goggles 3, so unplug them before starting the Goggles 3 path. `status` names them and does nothing else to them.
+
+Root is not the missing piece. The tap reads `/dev/dmi_media_video` on the V1 goggles, which is where a paired Vista is decoded. Goggles 2 do not pair with a Vista. The receiver installed here checks `ro.product.device` and accepts only `e3t_zv902`.
+
+Stock Goggles 2 can show a computer picture only while More > DJI Virtual Flight is on the screen, using Shramko's separate Goggles 2 path and [goggles-bridge](https://github.com/fpv-wtf/goggles-bridge) (not included in this repo). That path is Windows-only in the vendored code, it has not been run against a Goggles 2 here, and a frame over 56 KB can leave the Goggles 2 screen black until a power cycle. Vista frames from the V1 are often larger than that, so this program does not forward them.
 
 ## What gets installed on the goggles
 
