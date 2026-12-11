@@ -1,0 +1,25 @@
+# goggles-bridge f15306426c0ba063daec9acf4dfdcf4538f5be69 (0.3.2), https://github.com/Ammaar-Alam/goggles-bridge
+# SHA-256 of every file under goggles_bridge/ as committed (LF line ends; the loader reads CRLF as LF).
+# bridge_goggles2.load_upstream checks all of them before any import; a changed, missing or extra file refuses.
+# Read from a checkout of the pin with git cat-file and hashlib; nothing in it was run or imported (2026-12-03).
+57bb76a1626f422d68c893e9f69482a9ac91cf4a419d5ee987ae25d7287ed2c8  goggles_bridge/__init__.py
+2f6b0d52b1f17fd9d771266e798ce8de86b3d9e6389217e5f13bf22bea5a6055  goggles_bridge/annexb.py
+3962c0b6998cb7921836873231a73135e5d200f6cdb68da2c4c4661b987c5dc3  goggles_bridge/app/__init__.py
+98f5d6be5b2cacbe4de7ca2f4ff8ab7d9e75a73ab6a8ca4b04129ee071af96ef  goggles_bridge/app/backend.py
+7e48a6fc32f55de1cd0e6b08c8f6486bc66ed7bbea88b82270579c6a3eff3c4a  goggles_bridge/app/displays.py
+64a0bac84cb2257e70414fc88c500b7dd67b946a024767823be548cf2ab635e5  goggles_bridge/app/ui/app.css
+b0c966b2e304878cc2e8a3d4b8d35287ba2d215cc9f2fb32a88a15df0f2fe6e7  goggles_bridge/app/ui/app.js
+8607c9e4bd6b1e2404d2c8013800f39e8fa2a437209fa7e5338bb1811fe33bc2  goggles_bridge/app/ui/demo.js
+759ef5f50e80f73a55fffe69fdf43eba38cf23c26de3d857f548a29c984e6532  goggles_bridge/app/ui/icon.svg
+4baf1f14bd35bfef0d42ca05d66b66005170a279519ad0095c977da4fc35887b  goggles_bridge/app/ui/index.html
+36c88bb2e99b5a5caf74329b7edd90e851e59e49af317733059abbc2c31db4dd  goggles_bridge/app/updates.py
+879a9c3f9b96a0f27eb86990cd527c3d7c1308b78eada1ff908ce02069a0fbde  goggles_bridge/avi.py
+e0b89e914932d69738aa284b6504328a3a11d301d483cac909745e8499e35dce  goggles_bridge/control.py
+78694c930bd6ccf43376a2bf7053800eb1bfc12f920e9e34427685d82593ae26  goggles_bridge/duml.py
+1a0a8575f0e896ef05a8ed62b89dc3fc0366bd008857c4d5eae70748971e94ff  goggles_bridge/engine.py
+fd0d00c7c22ba3ae615b5c1df959ae09c383e0f504b1fd73ca258ebc2555f56d  goggles_bridge/mac_capture.py
+f069ef304065349a49eac4a765d0df8e83efdd68dddfaa7636a108d2a27dab63  goggles_bridge/mac_capture.swift
+9bdea23bac4726b7aef0dd3c406e627d147890a19841ca7fea1a9a260951e9d1  goggles_bridge/pc_video.py
+393531996f854623f28b9bd4323e3c997e2f08ab5920bdf937a32c1dbcf8c400  goggles_bridge/protocol.py
+bbfd84e69fc895b3b71067cfc7a313238ef1069833311404db3148158d02cd23  goggles_bridge/session.py
+e5f3d5f04bdbd89bbd4eda428d8ad46a2ff18bed24142657d98af071fec42648  goggles_bridge/usb_transport.py

@@ -1,0 +1,53 @@
+Shramko Goggles Link
+Copyright (c) 2026 Andrii Shramko — https://github.com/AndriiShramko
+Licensed under the GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later); see LICENSE.
+
+This project builds on, and redistributes modified versions of, third-party open-source
+software. Authorship and licenses are preserved. Pinned commits are in THIRD_PARTY.md.
+
+- goggles-bridge — Copyright (c) Ammaar-Alam — GNU GPL-3.0
+  https://github.com/Ammaar-Alam/goggles-bridge
+  Role: Integra / Goggles 2 path (PC screen over USB), and the encoder front end reused for the
+  Goggles 3 path.
+
+- toolya — Copyright (c) grom-labs — GNU AGPL-3.0
+  https://github.com/grom-labs/toolya
+  Role: DJI Goggles 3 — enabling ADB over DUML (the enable plan). Attribution kept per their NOTICE.
+
+- natartos — Copyright (c) grom-labs — GNU AGPL-3.0
+  https://github.com/grom-labs/natartos
+  Role: DJI Goggles 3 — on-goggles mods in /vendor and the overlay. The goggles receiver in this
+  repository is cross-compiled from these sources.
+
+- Eyepiece (natartos PR #5) — Copyright (c) zuim — GNU AGPL-3.0
+  Role: DJI Goggles 3 — the in-goggles receiver and the Eyepiece (EP) protocol.
+  The shipped receiver is natartos PR #5 @ f51ba1d plus the patches in
+  goggles-mods/patches/natartos-f51ba1d-fixes/ (double-free fix in the EP_VIDEO handler: TN000).
+  AGPL-3.0 corresponding source: the pinned commit plus these patches.
+
+- goggles-link-mac — Copyright (c) swissgenfpv — GNU AGPL-3.0-or-later
+  https://github.com/swissgenfpv/goggles-link-mac
+  Role: the Mac app with a window, in mac-app/ (its own notices: mac-app/NOTICE).
+
+- dji-goggles3-pc-display — Copyright (c) suhocki — MIT License
+  https://github.com/suhocki/dji-goggles3-pc-display
+  Role: reference for the H.264 encoder settings (a macOS Eyepiece sender); no code bundled.
+
+- dji_protocol — Copyright (c) samuelsadok — no license file upstream
+  https://github.com/samuelsadok/dji_protocol
+  Role: documentation of DJI protocols only; no code bundled.
+
+Because this project includes and modifies GPL-3.0 and AGPL-3.0 software, the combined work is
+distributed under AGPL-3.0-or-later. Goggles-side code derived from natartos / Eyepiece remains
+under AGPL-3.0.
+
+ffmpeg, when present, is used as a separate program for screen capture and NVENC encoding; it is
+not linked into this project (mere aggregation).
+
+Shramko Goggles Link is an independent, unofficial open-source project. It is not made, endorsed,
+sponsored or supported by DJI (SZ DJI Technology Co., Ltd.) or any of its affiliates. DJI, DJI Goggles,
+DJI Goggles 3, DJI Goggles 2, DJI Goggles Integra and DJI Goggles N3 are trademarks of their owner;
+they are used here only to say which goggles this tool works with.
+
+The installer also carries ffmpeg (GPL, separate program) and Android Platform-Tools (adb); their
+licence texts are in the licenses/ folder of the installation.
